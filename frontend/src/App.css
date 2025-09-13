@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 * {
   margin: 0;
@@ -6,19 +6,355 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: #f8fafc;
+:root {
+  /* Indian Flag Colors */
+  --saffron: #FF9933;
+  --saffron-dark: #E8831C;
+  --white: #FFFFFF;
+  --indian-green: #138808;
+  --indian-green-dark: #0F6B06;
+  --navy-blue: #000080;
+  
+  /* Indian Army Colors */
+  --army-green: #4A5D23;
+  --army-green-dark: #3C4B1C;
+  --army-green-light: #5C7129;
+  --olive-drab: #6B8E23;
+  --khaki: #C3B091;
+  --army-gold: #DAA520;
+  --army-gold-dark: #B8860B;
+  --army-brown: #8B4513;
+  --camouflage-green: #4F5B2F;
+  
+  /* Text Colors */
+  --army-text: #2D3748;
+  --army-text-secondary: #4A5568;
+  --army-text-light: #718096;
+  
+  /* Border Colors */
+  --army-border: #CBD5E0;
+  --army-border-dark: #A0AEC0;
 }
 
-.App {
-  min-height: 100vh;
+body {
+  font-family: 'Inter', 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--army-green);
+}
+
+/* Military Font */
+.font-military {
+  font-family: 'Rajdhani', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+/* Custom Color Classes */
+.text-saffron { color: var(--saffron); }
+.text-saffron-dark { color: var(--saffron-dark); }
+.text-indian-green { color: var(--indian-green); }
+.text-indian-green-dark { color: var(--indian-green-dark); }
+.text-army-green { color: var(--army-green); }
+.text-army-green-dark { color: var(--army-green-dark); }
+.text-army-gold { color: var(--army-gold); }
+.text-army-gold-dark { color: var(--army-gold-dark); }
+.text-army-text { color: var(--army-text); }
+.text-army-text-secondary { color: var(--army-text-secondary); }
+
+.bg-saffron { background-color: var(--saffron); }
+.bg-indian-green { background-color: var(--indian-green); }
+.bg-army-green { background-color: var(--army-green); }
+.bg-army-gold { background-color: var(--army-gold); }
+
+.border-saffron { border-color: var(--saffron); }
+.border-indian-green { border-color: var(--indian-green); }
+.border-army-green { border-color: var(--army-green); }
+.border-army-gold { border-color: var(--army-gold); }
+.border-army-border { border-color: var(--army-border); }
+
+/* Army Background Gradients */
+.bg-army-gradient {
+  background: linear-gradient(135deg, 
+    #F7FAFC 0%, 
+    #EDF2F7 25%, 
+    #E2E8F0 50%, 
+    #CBD5E0 75%, 
+    #A0AEC0 100%);
+  background-attachment: fixed;
+}
+
+.bg-army-header {
+  background: linear-gradient(135deg, 
+    rgba(74, 93, 35, 0.95) 0%, 
+    rgba(76, 117, 40, 0.95) 50%, 
+    rgba(74, 93, 35, 0.95) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bg-army-crest {
+  background: linear-gradient(135deg, 
+    var(--army-green) 0%, 
+    var(--army-green-dark) 50%, 
+    var(--army-gold) 100%);
+}
+
+.bg-army-tabs {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Indian Flag Component */
+.indian-flag-container {
+  position: relative;
+}
+
+.indian-flag-container::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  bottom: -2px;
+  left: -2px;
+  background: linear-gradient(45deg, var(--army-gold), var(--army-green));
+  border-radius: 4px;
+  z-index: -1;
+}
+
+/* Military Cards */
+.military-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--army-border);
+  border-radius: 12px;
+  box-shadow: 
+    0 4px 6px -1px rgba(74, 93, 35, 0.1), 
+    0 2px 4px -1px rgba(74, 93, 35, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.military-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 10px 15px -3px rgba(74, 93, 35, 0.15), 
+    0 4px 6px -2px rgba(74, 93, 35, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: var(--army-green);
+}
+
+/* Fabric Cards */
+.fabric-card {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(247, 250, 252, 0.95) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--army-border);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.fabric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--saffron) 0%, 
+    var(--white) 50%, 
+    var(--indian-green) 100%);
+}
+
+/* Climate Zone Cards */
+.climate-zone-card {
+  padding: 1rem;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.8) 0%, 
+    rgba(247, 250, 252, 0.8) 100%);
+  border: 2px solid var(--army-border);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.climate-zone-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 93, 35, 0.15);
+  border-color: var(--army-green);
+}
+
+/* Analysis Result Cards */
+.analysis-result-card {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, 
+    rgba(255, 153, 51, 0.05) 0%, 
+    rgba(255, 255, 255, 0.95) 50%, 
+    rgba(19, 136, 8, 0.05) 100%);
+  border: 2px solid var(--army-border);
+  border-radius: 12px;
+  border-left: 4px solid var(--army-green);
+}
+
+.performance-card {
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--army-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(74, 93, 35, 0.1);
+  transition: all 0.2s ease;
+}
+
+.performance-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(74, 93, 35, 0.15);
+}
+
+/* Sustainability Cards */
+.sustainability-card {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, 
+    rgba(19, 136, 8, 0.05) 0%, 
+    rgba(255, 255, 255, 0.95) 100%);
+  border: 2px solid rgba(19, 136, 8, 0.2);
+  border-radius: 12px;
+  border-left: 4px solid var(--indian-green);
+}
+
+/* Recommendation Cards */
+.recommendation-card {
+  background: linear-gradient(135deg, 
+    rgba(218, 165, 32, 0.05) 0%, 
+    rgba(255, 255, 255, 0.95) 100%);
+  border: 2px solid rgba(218, 165, 32, 0.3);
+  border-radius: 12px;
+  border-left: 4px solid var(--army-gold);
+}
+
+.recommendation-alert {
+  background: linear-gradient(135deg, 
+    rgba(255, 153, 51, 0.1) 0%, 
+    rgba(255, 255, 255, 0.95) 100%);
+  border: 2px solid var(--saffron);
+  border-left: 4px solid var(--saffron);
+}
+
+/* Supply Chain Cards */
+.supply-chain-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--army-border);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.supply-chain-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(74, 93, 35, 0.15);
+  border-color: var(--army-green);
+}
+
+/* Military Buttons */
+.military-button-primary {
+  background: linear-gradient(135deg, 
+    var(--army-green) 0%, 
+    var(--army-green-dark) 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(74, 93, 35, 0.3);
+}
+
+.military-button-primary:hover {
+  background: linear-gradient(135deg, 
+    var(--army-green-dark) 0%, 
+    var(--olive-drab) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 93, 35, 0.4);
+}
+
+.military-button-secondary {
+  background: linear-gradient(135deg, 
+    var(--indian-green) 0%, 
+    var(--indian-green-dark) 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(19, 136, 8, 0.3);
+}
+
+.military-button-secondary:hover {
+  background: linear-gradient(135deg, 
+    var(--indian-green-dark) 0%, 
+    var(--army-green) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(19, 136, 8, 0.4);
+}
+
+/* Military Tabs */
+.military-tab {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.military-tab[data-state="active"] {
+  background: linear-gradient(135deg, 
+    var(--army-green) 0%, 
+    var(--army-green-dark) 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(74, 93, 35, 0.3);
+}
+
+.military-tab:hover:not([data-state="active"]) {
+  background: rgba(74, 93, 35, 0.1);
+  color: var(--army-green-dark);
+}
+
+/* Military Progress Bars */
+.military-progress .progress-bar {
+  background: linear-gradient(90deg, 
+    var(--army-green) 0%, 
+    var(--olive-drab) 50%, 
+    var(--army-gold) 100%);
+}
+
+/* Camouflage Pattern Effect */
+.camouflage-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(74, 93, 35, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(107, 142, 35, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(139, 69, 19, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: inherit;
 }
 
 /* Custom animations */
-@keyframes fadeInUp {
+@keyframes militaryFadeIn {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -29,10 +365,10 @@ body {
   }
 }
 
-@keyframes slideInRight {
+@keyframes militarySlideIn {
   from {
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateX(-20px);
   }
   to {
     opacity: 1;
@@ -40,81 +376,44 @@ body {
   }
 }
 
-@keyframes pulse {
+@keyframes militaryPulse {
   0%, 100% {
     opacity: 1;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.8;
+    opacity: 0.9;
+    transform: scale(1.02);
   }
 }
 
-/* Card hover effects */
-.card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Apply animations */
+.military-card {
+  animation: militaryFadeIn 0.6s ease-out;
 }
 
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -8px rgba(0, 0, 0, 0.1), 0 10px 10px -6px rgba(0, 0, 0, 0.04);
+.fabric-card {
+  animation: militarySlideIn 0.6s ease-out;
 }
 
-/* Button animations */
-.btn-gradient {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  transition: all 0.3s ease;
+.indian-flag-container {
+  animation: militaryPulse 3s infinite;
 }
 
-.btn-gradient:hover {
-  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+/* Military Badge Styles */
+.badge-military {
+  background: linear-gradient(135deg, 
+    var(--army-gold) 0%, 
+    var(--army-gold-dark) 100%);
+  color: var(--army-text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--army-gold-dark);
+  box-shadow: 0 2px 4px rgba(218, 165, 32, 0.3);
 }
 
-/* Progress bar animations */
-.progress-animate {
-  animation: slideInRight 1.5s ease-out;
-}
-
-/* Badge animations */
-.badge-pulse {
-  animation: pulse 2s infinite;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* Loading states */
-.loading-spinner {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Responsive design enhancements */
+/* Responsive Design */
 @media (max-width: 768px) {
   .container {
     padding-left: 1rem;
@@ -124,318 +423,145 @@ body {
   .grid-responsive {
     grid-template-columns: 1fr;
   }
+  
+  .military-button-primary,
+  .military-button-secondary {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .military-card {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Custom scrollbar with military theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--army-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, 
+    var(--army-green) 0%, 
+    var(--army-green-dark) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, 
+    var(--army-green-dark) 0%, 
+    var(--olive-drab) 100%);
 }
 
 /* Focus states for accessibility */
 .focus-visible:focus {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--army-gold);
   outline-offset: 2px;
 }
 
-/* Custom gradient backgrounds */
-.gradient-bg-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+/* Loading states */
+.loading-military {
+  background: linear-gradient(90deg, 
+    var(--army-green) 0%, 
+    var(--army-gold) 50%, 
+    var(--army-green) 100%);
+  background-size: 200% 200%;
+  animation: militaryShimmer 2s infinite;
 }
 
-.gradient-bg-secondary {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+@keyframes militaryShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
-.gradient-bg-success {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+/* Military Data Visualization */
+.military-chart {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--army-border);
+  border-radius: 8px;
+  padding: 1rem;
 }
 
-/* Backdrop blur effects */
-.backdrop-blur-custom {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* Text gradient effects */
-.text-gradient {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Shadow effects */
-.shadow-glow {
-  box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
-}
-
-.shadow-glow-green {
-  box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
-}
-
-/* Border effects */
-.border-gradient {
-  position: relative;
-  background: white;
+.military-metric {
+  background: linear-gradient(135deg, 
+    rgba(74, 93, 35, 0.05) 0%, 
+    rgba(255, 255, 255, 0.95) 100%);
+  border-left: 4px solid var(--army-green);
+  padding: 1rem;
   border-radius: 8px;
 }
 
-.border-gradient::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  border-radius: inherit;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-}
-
-/* Interactive elements */
-.interactive-element {
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.interactive-element:hover {
-  transform: scale(1.02);
-}
-
-.interactive-element:active {
-  transform: scale(0.98);
-}
-
-/* Status indicators */
-.status-online {
+/* Indian Army specific styling */
+.army-insignia {
   position: relative;
-}
-
-.status-online::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 8px;
-  height: 8px;
-  background: #10b981;
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-/* Climate zone specific colors */
-.climate-cold-desert {
-  background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 100%);
-  border-color: #0288d1;
-}
-
-.climate-hot-desert {
-  background: linear-gradient(135deg, #fff3e0 0%, #ffcc02 100%);
-  border-color: #ff9800;
-}
-
-.climate-humid-coast {
-  background: linear-gradient(135deg, #e0f7fa 0%, #4dd0e1 100%);
-  border-color: #00bcd4;
-}
-
-.climate-jungle {
-  background: linear-gradient(135deg, #e8f5e8 0%, #81c784 100%);
-  border-color: #4caf50;
-}
-
-/* Performance score colors */
-.score-excellent {
-  color: #059669;
-  background: #d1fae5;
-}
-
-.score-good {
-  color: #d97706;
-  background: #fed7aa;
-}
-
-.score-poor {
-  color: #dc2626;
-  background: #fecaca;
-}
-
-/* Custom tab styles */
-.custom-tabs {
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.custom-tab {
-  position: relative;
-  padding: 0.75rem 1rem;
-  font-weight: 500;
-  color: #64748b;
-  transition: all 0.3s ease;
-}
-
-.custom-tab:hover {
-  color: #3b82f6;
-}
-
-.custom-tab.active {
-  color: #3b82f6;
-}
-
-.custom-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #3b82f6;
-}
-
-/* Metric cards */
-.metric-card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.metric-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.metric-value {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.metric-label {
-  font-size: 0.875rem;
-  color: #64748b;
-  font-weight: 500;
-}
-
-/* Data visualization */
-.chart-container {
-  position: relative;
-  height: 300px;
-  margin: 1rem 0;
-}
-
-.data-point {
-  transition: all 0.2s ease;
-}
-
-.data-point:hover {
-  transform: scale(1.1);
-}
-
-/* Military theme colors */
-.military-primary {
-  color: #1f2937;
-}
-
-.military-secondary {
-  color: #4b5563;
-}
-
-.military-accent {
-  color: #059669;
-}
-
-/* Fabric composition visualization */
-.composition-bar {
-  height: 8px;
-  border-radius: 4px;
-  overflow: hidden;
-  background: #f1f5f9;
-}
-
-.composition-segment {
-  height: 100%;
   display: inline-block;
-  transition: width 0.5s ease;
 }
 
-/* Sustainability indicators */
-.sustainability-high {
-  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-  border-color: #16a34a;
+.army-insignia::after {
+  content: '⭐';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  color: var(--army-gold);
+  font-size: 0.75rem;
 }
 
-.sustainability-medium {
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-  border-color: #d97706;
-}
-
-.sustainability-low {
-  background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
-  border-color: #dc2626;
-}
-
-/* Performance matrix */
-.performance-matrix {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-}
-
-.performance-cell {
-  padding: 1rem;
-  border-radius: 8px;
+/* Security Classification Banner */
+.classification-banner {
+  background: linear-gradient(90deg, 
+    var(--saffron) 0%, 
+    var(--white) 50%, 
+    var(--indian-green) 100%);
+  padding: 0.25rem;
   text-align: center;
-  transition: all 0.3s ease;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--army-text);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
-.performance-cell:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-/* AI insights styling */
-.ai-insight {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border-left: 4px solid #0ea5e9;
-  padding: 1rem;
-  border-radius: 0 8px 8px 0;
-  margin: 1rem 0;
-}
-
-.ai-insight-title {
-  font-weight: 600;
-  color: #0c4a6e;
-  margin-bottom: 0.5rem;
-}
-
-.ai-insight-content {
-  color: #0369a1;
-  line-height: 1.6;
-}
-
-/* Export button styling */
-.export-btn {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
+/* Secure Document Styling */
+.secure-document {
+  border: 2px solid var(--army-gold);
   border-radius: 8px;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.95);
+  position: relative;
 }
 
-.export-btn:hover {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+.secure-document::before {
+  content: 'RESTRICTED';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--army-gold);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: rotate(15deg);
 }
 
-/* Responsive improvements */
-@media (max-width: 640px) {
-  .metric-value {
-    font-size: 1.5rem;
+/* Print styles for military documents */
+@media print {
+  .military-card {
+    break-inside: avoid;
+    border: 2px solid var(--army-green) !important;
+    box-shadow: none !important;
   }
   
-  .performance-matrix {
-    grid-template-columns: 1fr;
-  }
-  
-  .container {
-    padding: 0.75rem;
+  .classification-banner {
+    -webkit-print-color-adjust: exact;
+    color-adjust: exact;
   }
 }
