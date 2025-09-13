@@ -569,8 +569,8 @@ async def get_dashboard_overview():
     total_analyses = await db.performance_analyses.count_documents({})
     total_recommendations = await db.recommendations.count_documents({})
     
-    # Get recent analyses
-    recent_analyses = await db.performance_analyses.find().sort("predicted_at", -1).limit(5).to_list(5)
+    # Get recent analyses (exclude MongoDB _id field to avoid serialization issues)
+    recent_analyses = await db.performance_analyses.find({}, {"_id": 0}).sort("predicted_at", -1).limit(5).to_list(5)
     
     # Calculate average scores
     avg_performance = await db.performance_analyses.aggregate([
