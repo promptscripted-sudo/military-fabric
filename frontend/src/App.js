@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from './components/ui/alert';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/ui/select';
 import { Checkbox } from './components/ui/checkbox';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from './components/ui/sheet';
 import { 
   Shield, 
   Thermometer, 
@@ -36,7 +37,9 @@ import {
   Trees,
   Waves,
   Clock,
-  Calculator
+  Calculator,
+  Menu,
+  X
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -54,6 +57,7 @@ function App() {
   const [analysisResults, setAnalysisResults] = useState(null);
   const [sustainabilityResults, setSustainabilityResults] = useState(null);
   const [recommendations, setRecommendations] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Load initial data
   useEffect(() => {
@@ -169,20 +173,29 @@ function App() {
     return type.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   };
 
+  // Tab items for mobile navigation
+  const tabItems = [
+    { value: 'dashboard', label: 'Dashboard', icon: BarChart3 },
+    { value: 'fabrics', label: 'Fabrics', icon: Package },
+    { value: 'analysis', label: 'Analysis', icon: Search },
+    { value: 'recommendations', label: 'Recommendations', icon: Award },
+    { value: 'supply-chain', label: 'Supply Chain', icon: Factory }
+  ];
+
   return (
     <div className="min-h-screen bg-army-gradient">
       {/* Indian Army Header */}
       <header className="bg-army-header backdrop-blur-md border-b-2 border-army-gold sticky top-0 z-50 shadow-lg">
-        <div className="container mx-auto px-6 py-4">
+        <div className="container mx-auto px-3 sm:px-4 lg:px-6 py-3 sm:py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-4">
               {/* Indian Flag */}
               <div className="indian-flag-container">
-                <div className="w-12 h-8 border border-gray-400 overflow-hidden rounded shadow-md">
+                <div className="w-8 h-6 sm:w-12 sm:h-8 border border-gray-400 overflow-hidden rounded shadow-md">
                   <div className="w-full h-1/3 bg-saffron"></div>
                   <div className="w-full h-1/3 bg-white flex items-center justify-center">
-                    <div className="w-3 h-3 border border-blue-800 rounded-full flex items-center justify-center">
-                      <div className="w-2 h-2 bg-blue-800 rounded-full"></div>
+                    <div className="w-2 h-2 sm:w-3 sm:h-3 border border-blue-800 rounded-full flex items-center justify-center">
+                      <div className="w-1 h-1 sm:w-2 sm:h-2 bg-blue-800 rounded-full"></div>
                     </div>
                   </div>
                   <div className="w-full h-1/3 bg-indian-green"></div>
@@ -190,23 +203,28 @@ function App() {
               </div>
               
               {/* Army Logo */}
-              <div className="w-12 h-12 bg-army-crest rounded-lg flex items-center justify-center shadow-lg border-2 border-army-gold">
-                <Shield className="h-7 w-7 text-army-gold" />
+              <div className="w-8 h-8 sm:w-12 sm:h-12 bg-army-crest rounded-lg flex items-center justify-center shadow-lg border-2 border-army-gold">
+                <Shield className="h-4 w-4 sm:h-7 sm:w-7 text-army-gold" />
               </div>
               
-              <div>
-                <h1 className="text-2xl font-bold text-army-text font-military">भारतीय सेना Fabric Selection System</h1>
-                <p className="text-sm text-army-text-secondary font-semibold">AI-Powered Supply Chain Optimization • भारत सरकार</p>
+              <div className="min-w-0 flex-1">
+                <h1 className="text-sm sm:text-lg lg:text-2xl font-bold text-army-text font-military truncate">
+                  भारतीय सेना Fabric Selection System
+                </h1>
+                <p className="text-xs sm:text-sm text-army-text-secondary font-semibold hidden sm:block">
+                  AI-Powered Supply Chain Optimization • भारत सरकार
+                </p>
               </div>
             </div>
             
-            <div className="flex items-center space-x-4">
+            {/* Desktop Badges */}
+            <div className="hidden lg:flex items-center space-x-4">
               <Badge variant="outline" className="bg-saffron/20 text-saffron-dark border-saffron font-bold">
                 <Target className="h-3 w-3 mr-1" />
                 जय हिन्द
               </Badge>
               <Badge variant="outline" className="bg-army-green/20 text-army-green-dark border-army-green font-bold">
-                <Star className="h-3 w-3 मी-1" />
+                <Star className="h-3 w-3 mr-1" />
                 Military Grade
               </Badge>
               <Badge variant="outline" className="bg-army-gold/20 text-army-gold-dark border-army-gold font-bold">
@@ -214,94 +232,115 @@ function App() {
                 AI Powered
               </Badge>
             </div>
+
+            {/* Mobile Badges */}
+            <div className="flex lg:hidden items-center space-x-2">
+              <Badge variant="outline" className="bg-saffron/20 text-saffron-dark border-saffron font-bold text-xs">
+                जय हिन्द
+              </Badge>
+              <Badge variant="outline" className="bg-army-gold/20 text-army-gold-dark border-army-gold font-bold text-xs">
+                AI
+              </Badge>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-6 py-8">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 bg-army-tabs backdrop-blur-sm border border-army-border">
-            <TabsTrigger value="dashboard" className="flex items-center space-x-2 military-tab">
-              <BarChart3 className="h-4 w-4" />
-              <span className="font-semibold">Dashboard</span>
-            </TabsTrigger>
-            <TabsTrigger value="fabrics" className="flex items-center space-x-2 military-tab">
-              <Package className="h-4 w-4" />
-              <span className="font-semibold">Fabrics</span>
-            </TabsTrigger>
-            <TabsTrigger value="analysis" className="flex items-center space-x-2 military-tab">
-              <Search className="h-4 w-4" />
-              <span className="font-semibold">Analysis</span>
-            </TabsTrigger>
-            <TabsTrigger value="recommendations" className="flex items-center space-x-2 military-tab">
-              <Award className="h-4 w-4" />
-              <span className="font-semibold">Recommendations</span>
-            </TabsTrigger>
-            <TabsTrigger value="supply-chain" className="flex items-center space-x-2 military-tab">
-              <Factory className="h-4 w-4" />
-              <span className="font-semibold">Supply Chain</span>
-            </TabsTrigger>
+      <main className="container mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4 sm:space-y-6">
+          {/* Desktop Tab Navigation */}
+          <TabsList className="hidden md:grid w-full grid-cols-5 bg-army-tabs backdrop-blur-sm border border-army-border h-auto">
+            {tabItems.map((item) => (
+              <TabsTrigger 
+                key={item.value} 
+                value={item.value} 
+                className="flex flex-col sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-2 military-tab py-3 sm:py-2"
+              >
+                <item.icon className="h-4 w-4" />
+                <span className="font-semibold text-xs sm:text-sm">{item.label}</span>
+              </TabsTrigger>
+            ))}
           </TabsList>
 
+          {/* Mobile Tab Navigation */}
+          <div className="md:hidden bg-army-tabs backdrop-blur-sm border border-army-border rounded-lg">
+            <div className="flex overflow-x-auto scrollbar-hide">
+              {tabItems.map((item) => (
+                <button
+                  key={item.value}
+                  onClick={() => setActiveTab(item.value)}
+                  className={`flex-shrink-0 flex flex-col items-center space-y-1 px-4 py-3 min-w-[80px] transition-all duration-200 ${
+                    activeTab === item.value 
+                      ? 'bg-army-green text-white rounded-lg shadow-md' 
+                      : 'text-army-text-secondary hover:text-army-text'
+                  }`}
+                >
+                  <item.icon className="h-4 w-4" />
+                  <span className="text-xs font-medium">{item.label.split(' ')[0]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Dashboard Tab */}
-          <TabsContent value="dashboard" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <TabsContent value="dashboard" className="space-y-4 sm:space-y-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
               <Card className="military-card">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-bold text-army-text-secondary uppercase tracking-wide">Total Fabrics</p>
-                      <p className="text-3xl font-bold text-army-text font-military">{dashboardData.total_fabrics || 0}</p>
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs sm:text-sm font-bold text-army-text-secondary uppercase tracking-wide truncate">Total Fabrics</p>
+                      <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-army-text font-military">{dashboardData.total_fabrics || 0}</p>
                     </div>
-                    <div className="p-3 bg-army-green/20 rounded-lg">
-                      <Package className="h-8 w-8 text-army-green-dark" />
+                    <div className="p-2 sm:p-3 bg-army-green/20 rounded-lg self-center">
+                      <Package className="h-5 w-5 sm:h-6 sm:w-6 lg:h-8 lg:w-8 text-army-green-dark" />
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="military-card">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-bold text-army-text-secondary uppercase tracking-wide">Analyses Done</p>
-                      <p className="text-3xl font-bold text-army-text font-military">{dashboardData.total_analyses || 0}</p>
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs sm:text-sm font-bold text-army-text-secondary uppercase tracking-wide truncate">Analyses Done</p>
+                      <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-army-text font-military">{dashboardData.total_analyses || 0}</p>
                     </div>
-                    <div className="p-3 bg-saffron/20 rounded-lg">
-                      <Search className="h-8 w-8 text-saffron-dark" />
+                    <div className="p-2 sm:p-3 bg-saffron/20 rounded-lg self-center">
+                      <Search className="h-5 w-5 sm:h-6 sm:w-6 lg:h-8 lg:w-8 text-saffron-dark" />
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="military-card">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-bold text-army-text-secondary uppercase tracking-wide">Avg Performance</p>
-                      <p className="text-3xl font-bold text-army-text font-military">
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs sm:text-sm font-bold text-army-text-secondary uppercase tracking-wide truncate">Avg Performance</p>
+                      <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-army-text font-military">
                         {Math.round(dashboardData.average_performance_score || 0)}%
                       </p>
                     </div>
-                    <div className="p-3 bg-indian-green/20 rounded-lg">
-                      <TrendingUp className="h-8 w-8 text-indian-green-dark" />
+                    <div className="p-2 sm:p-3 bg-indian-green/20 rounded-lg self-center">
+                      <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 lg:h-8 lg:w-8 text-indian-green-dark" />
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="military-card">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-bold text-army-text-secondary uppercase tracking-wide">Sustainability</p>
-                      <p className="text-3xl font-bold text-army-text font-military">
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs sm:text-sm font-bold text-army-text-secondary uppercase tracking-wide truncate">Sustainability</p>
+                      <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-army-text font-military">
                         {Math.round(dashboardData.average_sustainability_score || 0)}%
                       </p>
                     </div>
-                    <div className="p-3 bg-army-gold/20 rounded-lg">
-                      <Leaf className="h-8 w-8 text-army-gold-dark" />
+                    <div className="p-2 sm:p-3 bg-army-gold/20 rounded-lg self-center">
+                      <Leaf className="h-5 w-5 sm:h-6 sm:w-6 lg:h-8 lg:w-8 text-army-gold-dark" />
                     </div>
                   </div>
                 </CardContent>
@@ -310,25 +349,27 @@ function App() {
 
             {/* Climate Overview */}
             <Card className="military-card">
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2 text-army-text font-military">
-                  <Globe className="h-5 w-5 text-army-green-dark" />
+              <CardHeader className="pb-3 sm:pb-4">
+                <CardTitle className="flex flex-col sm:flex-row sm:items-center space-y-1 sm:space-y-0 sm:space-x-2 text-army-text font-military text-sm sm:text-base lg:text-lg">
+                  <Globe className="h-4 w-4 sm:h-5 sm:w-5 text-army-green-dark" />
                   <span>Operational Climate Zones • परिचालन जलवायु क्षेत्र</span>
                 </CardTitle>
-                <CardDescription className="text-army-text-secondary font-semibold">भारतीय सेना परिचालन वातावरण कवरेज</CardDescription>
+                <CardDescription className="text-army-text-secondary font-semibold text-xs sm:text-sm">
+                  भारतीय सेना परिचालन वातावरण कवरेज
+                </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   {climates.map((climate, index) => (
                     <div key={index} className="climate-zone-card">
-                      <div className="flex items-center space-x-2 mb-3">
+                      <div className="flex items-center space-x-2 mb-2 sm:mb-3">
                         {getClimateIcon(climate.climate_type)}
-                        <span className="font-bold text-army-text">
+                        <span className="font-bold text-army-text text-sm sm:text-base">
                           {formatClimateType(climate.climate_type)}
                         </span>
                       </div>
-                      <div className="text-sm text-army-text-secondary space-y-1 font-medium">
-                        <p>Temperature: {climate.temperature_range.min}°C to {climate.temperature_range.max}°C</p>
+                      <div className="text-xs sm:text-sm text-army-text-secondary space-y-1 font-medium">
+                        <p>Temp: {climate.temperature_range.min}°C to {climate.temperature_range.max}°C</p>
                         <p>Humidity: {climate.humidity_range.min}% - {climate.humidity_range.max}%</p>
                         <p>Altitude: {climate.altitude}m</p>
                       </div>
@@ -340,52 +381,60 @@ function App() {
           </TabsContent>
 
           {/* Fabrics Tab */}
-          <TabsContent value="fabrics" className="space-y-6">
+          <TabsContent value="fabrics" className="space-y-4 sm:space-y-6">
             <Card className="military-card">
-              <CardHeader>
-                <CardTitle className="text-army-text font-military">Available Military Fabrics • उपलब्ध सैन्य कपड़े</CardTitle>
-                <CardDescription className="text-army-text-secondary font-semibold">Military-grade fabrics with detailed specifications</CardDescription>
+              <CardHeader className="pb-3 sm:pb-4">
+                <CardTitle className="text-army-text font-military text-sm sm:text-base lg:text-lg">
+                  Available Military Fabrics • उपलब्ध सैन्य कपड़े
+                </CardTitle>
+                <CardDescription className="text-army-text-secondary font-semibold text-xs sm:text-sm">
+                  Military-grade fabrics with detailed specifications
+                </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
                   {fabrics.map((fabric, index) => (
                     <Card key={index} className="fabric-card hover:shadow-xl transition-all duration-300 border-2 border-army-border">
-                      <CardHeader className="pb-3">
-                        <CardTitle className="text-lg text-army-text font-military">{fabric.name}</CardTitle>
+                      <CardHeader className="pb-2 sm:pb-3">
+                        <CardTitle className="text-sm sm:text-base lg:text-lg text-army-text font-military truncate">
+                          {fabric.name}
+                        </CardTitle>
                         <CardDescription className="flex items-center justify-between">
-                          <span className="font-semibold text-army-text-secondary">{fabric.weight_gsm}g/m²</span>
-                          <Badge variant="outline" className="bg-army-gold/20 text-army-gold-dark border-army-gold font-bold">
+                          <span className="font-semibold text-army-text-secondary text-xs sm:text-sm">
+                            {fabric.weight_gsm}g/m²
+                          </span>
+                          <Badge variant="outline" className="bg-army-gold/20 text-army-gold-dark border-army-gold font-bold text-xs">
                             ₹{fabric.cost_per_meter}/m
                           </Badge>
                         </CardDescription>
                       </CardHeader>
-                      <CardContent className="space-y-4">
+                      <CardContent className="space-y-3 sm:space-y-4 pt-0">
                         <div className="space-y-2">
                           <div className="flex justify-between items-center">
-                            <span className="text-sm text-army-text-secondary font-semibold">Breathability</span>
-                            <span className="text-sm font-bold text-army-text">{fabric.breathability_rating}/10</span>
+                            <span className="text-xs sm:text-sm text-army-text-secondary font-semibold">Breathability</span>
+                            <span className="text-xs sm:text-sm font-bold text-army-text">{fabric.breathability_rating}/10</span>
                           </div>
-                          <Progress value={fabric.breathability_rating * 10} className="h-3 military-progress" />
+                          <Progress value={fabric.breathability_rating * 10} className="h-2 sm:h-3 military-progress" />
                         </div>
                         
                         <div className="space-y-2">
                           <div className="flex justify-between items-center">
-                            <span className="text-sm text-army-text-secondary font-semibold">Durability</span>
-                            <span className="text-sm font-bold text-army-text">{fabric.durability_rating}/10</span>
+                            <span className="text-xs sm:text-sm text-army-text-secondary font-semibold">Durability</span>
+                            <span className="text-xs sm:text-sm font-bold text-army-text">{fabric.durability_rating}/10</span>
                           </div>
-                          <Progress value={fabric.durability_rating * 10} className="h-3 military-progress" />
+                          <Progress value={fabric.durability_rating * 10} className="h-2 sm:h-3 military-progress" />
                         </div>
                         
                         <div className="space-y-2">
                           <div className="flex justify-between items-center">
-                            <span className="text-sm text-army-text-secondary font-semibold">Moisture Wicking</span>
-                            <span className="text-sm font-bold text-army-text">{fabric.moisture_wicking}/10</span>
+                            <span className="text-xs sm:text-sm text-army-text-secondary font-semibold">Moisture Wicking</span>
+                            <span className="text-xs sm:text-sm font-bold text-army-text">{fabric.moisture_wicking}/10</span>
                           </div>
-                          <Progress value={fabric.moisture_wicking * 10} className="h-3 military-progress" />
+                          <Progress value={fabric.moisture_wicking * 10} className="h-2 sm:h-3 military-progress" />
                         </div>
 
-                        <div className="pt-3 border-t border-army-border">
-                          <p className="text-sm font-bold text-army-text mb-2">Composition:</p>
+                        <div className="pt-2 sm:pt-3 border-t border-army-border">
+                          <p className="text-xs sm:text-sm font-bold text-army-text mb-2">Composition:</p>
                           <div className="flex flex-wrap gap-1">
                             {Object.entries(fabric.composition).map(([material, percentage]) => (
                               <Badge key={material} variant="secondary" className="text-xs bg-army-green/20 text-army-green-dark font-semibold">
@@ -403,17 +452,23 @@ function App() {
           </TabsContent>
 
           {/* Analysis Tab */}
-          <TabsContent value="analysis" className="space-y-6">
+          <TabsContent value="analysis" className="space-y-4 sm:space-y-6">
             <Card className="military-card">
-              <CardHeader>
-                <CardTitle className="text-army-text font-military">Performance Analysis • प्रदर्शन विश्लेषण</CardTitle>
-                <CardDescription className="text-army-text-secondary font-semibold">Select fabrics and climates to analyze performance</CardDescription>
+              <CardHeader className="pb-3 sm:pb-4">
+                <CardTitle className="text-army-text font-military text-sm sm:text-base lg:text-lg">
+                  Performance Analysis • प्रदर्शन विश्लेषण
+                </CardTitle>
+                <CardDescription className="text-army-text-secondary font-semibold text-xs sm:text-sm">
+                  Select fabrics and climates to analyze performance
+                </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 sm:space-y-6">
                 <div className="space-y-4">
                   <div>
-                    <label className="text-sm font-bold text-army-text mb-2 block uppercase tracking-wide">Select Fabrics:</label>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                    <label className="text-xs sm:text-sm font-bold text-army-text mb-2 block uppercase tracking-wide">
+                      Select Fabrics:
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                       {fabrics.map((fabric) => (
                         <div key={fabric.id} className="flex items-center space-x-2">
                           <Checkbox
@@ -430,7 +485,7 @@ function App() {
                           />
                           <label
                             htmlFor={fabric.id}
-                            className="text-sm font-semibold leading-none text-army-text cursor-pointer"
+                            className="text-xs sm:text-sm font-semibold leading-none text-army-text cursor-pointer min-w-0 flex-1 truncate"
                           >
                             {fabric.name}
                           </label>
@@ -440,8 +495,10 @@ function App() {
                   </div>
 
                   <div>
-                    <label className="text-sm font-bold text-army-text mb-2 block uppercase tracking-wide">Select Climates:</label>
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
+                    <label className="text-xs sm:text-sm font-bold text-army-text mb-2 block uppercase tracking-wide">
+                      Select Climates:
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
                       {climates.map((climate) => (
                         <div key={climate.id} className="flex items-center space-x-2">
                           <Checkbox
@@ -458,7 +515,7 @@ function App() {
                           />
                           <label
                             htmlFor={climate.id}
-                            className="text-sm font-semibold leading-none text-army-text cursor-pointer"
+                            className="text-xs sm:text-sm font-semibold leading-none text-army-text cursor-pointer"
                           >
                             {formatClimateType(climate.climate_type)}
                           </label>
@@ -468,18 +525,18 @@ function App() {
                   </div>
                 </div>
 
-                <div className="flex space-x-4">
+                <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
                   <Button 
                     onClick={runPerformanceAnalysis} 
                     disabled={loading || selectedFabrics.length === 0 || selectedClimates.length === 0}
-                    className="military-button-primary font-bold"
+                    className="military-button-primary font-bold text-xs sm:text-sm flex-1 sm:flex-none"
                   >
                     {loading ? 'Analyzing...' : 'Run Performance Analysis'}
                   </Button>
                   <Button 
                     onClick={runSustainabilityAnalysis} 
                     disabled={loading || selectedFabrics.length === 0}
-                    className="military-button-secondary font-bold"
+                    className="military-button-secondary font-bold text-xs sm:text-sm flex-1 sm:flex-none"
                   >
                     {loading ? 'Analyzing...' : 'Sustainability Analysis'}
                   </Button>
@@ -490,23 +547,25 @@ function App() {
             {/* Performance Results */}
             {analysisResults && (
               <Card className="military-card">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2 text-army-text font-military">
-                    <BarChart3 className="h-5 w-5 text-army-green-dark" />
+                <CardHeader className="pb-3 sm:pb-4">
+                  <CardTitle className="flex flex-col sm:flex-row sm:items-center space-y-1 sm:space-y-0 sm:space-x-2 text-army-text font-military text-sm sm:text-base lg:text-lg">
+                    <BarChart3 className="h-4 w-4 sm:h-5 sm:w-5 text-army-green-dark" />
                     <span>Performance Analysis Results • प्रदर्शन विश्लेषण परिणाम</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-6">
+                  <div className="space-y-4 sm:space-y-6">
                     {analysisResults.map((result, index) => (
                       <div key={index} className="analysis-result-card">
-                        <h3 className="font-bold text-lg text-army-text mb-3 font-military">{result.fabric_name}</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <h3 className="font-bold text-base sm:text-lg text-army-text mb-3 font-military">
+                          {result.fabric_name}
+                        </h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
                           {result.climate_performance.map((perf, perfIndex) => (
                             <div key={perfIndex} className="performance-card">
                               <div className="flex items-center space-x-2 mb-2">
                                 {getClimateIcon(perf.climate_type)}
-                                <span className="font-bold text-sm text-army-text">
+                                <span className="font-bold text-xs sm:text-sm text-army-text">
                                   {formatClimateType(perf.climate_type)}
                                 </span>
                               </div>
@@ -539,34 +598,36 @@ function App() {
             {/* Sustainability Results */}
             {sustainabilityResults && (
               <Card className="military-card">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2 text-army-text font-military">
-                    <Leaf className="h-5 w-5 text-army-green-dark" />
+                <CardHeader className="pb-3 sm:pb-4">
+                  <CardTitle className="flex flex-col sm:flex-row sm:items-center space-y-1 sm:space-y-0 sm:space-x-2 text-army-text font-military text-sm sm:text-base lg:text-lg">
+                    <Leaf className="h-4 w-4 sm:h-5 sm:w-5 text-army-green-dark" />
                     <span>Sustainability Analysis Results • स्थिरता विश्लेषण परिणाम</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                     {sustainabilityResults.map((result, index) => (
                       <div key={index} className="sustainability-card">
-                        <h3 className="font-bold text-lg text-army-text mb-3 font-military">{result.fabric_name}</h3>
+                        <h3 className="font-bold text-base sm:text-lg text-army-text mb-3 font-military">
+                          {result.fabric_name}
+                        </h3>
                         <div className="space-y-3">
                           <div className="flex justify-between items-center">
-                            <span className="text-sm text-army-text-secondary font-semibold">Overall Score:</span>
-                            <Badge className={`${getScoreColor(result.sustainability_score)} bg-transparent border font-bold`}>
+                            <span className="text-xs sm:text-sm text-army-text-secondary font-semibold">Overall Score:</span>
+                            <Badge className={`${getScoreColor(result.sustainability_score)} bg-transparent border font-bold text-xs`}>
                               {Math.round(result.sustainability_score)}%
                             </Badge>
                           </div>
                           <div className="space-y-2">
-                            <div className="flex justify-between text-sm">
+                            <div className="flex justify-between text-xs sm:text-sm">
                               <span className="font-semibold text-army-text-secondary">Recyclability:</span>
                               <span className="font-bold text-army-text">{result.recyclability}/10</span>
                             </div>
-                            <div className="flex justify-between text-sm">
+                            <div className="flex justify-between text-xs sm:text-sm">
                               <span className="font-semibold text-army-text-secondary">Biodegradability:</span>
                               <span className="font-bold text-army-text">{result.biodegradability}/10</span>
                             </div>
-                            <div className="flex justify-between text-sm">
+                            <div className="flex justify-between text-xs sm:text-sm">
                               <span className="font-semibold text-army-text-secondary">Carbon Footprint:</span>
                               <span className="font-bold text-army-text">{result.carbon_footprint}kg CO₂</span>
                             </div>
@@ -584,17 +645,23 @@ function App() {
           </TabsContent>
 
           {/* Recommendations Tab */}
-          <TabsContent value="recommendations" className="space-y-6">
+          <TabsContent value="recommendations" className="space-y-4 sm:space-y-6">
             <Card className="military-card">
-              <CardHeader>
-                <CardTitle className="text-army-text font-military">AI-Powered Fabric Recommendations • एआई-संचालित कपड़ा सिफारिशें</CardTitle>
-                <CardDescription className="text-army-text-secondary font-semibold">Get intelligent recommendations based on climate and requirements</CardDescription>
+              <CardHeader className="pb-3 sm:pb-4">
+                <CardTitle className="text-army-text font-military text-sm sm:text-base lg:text-lg">
+                  AI-Powered Fabric Recommendations • एआई-संचालित कपड़ा सिफारिशें
+                </CardTitle>
+                <CardDescription className="text-army-text-secondary font-semibold text-xs sm:text-sm">
+                  Get intelligent recommendations based on climate and requirements
+                </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 sm:space-y-6">
                 <div className="space-y-4">
                   <div>
-                    <label className="text-sm font-bold text-army-text mb-2 block uppercase tracking-wide">Select Climate Requirements:</label>
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
+                    <label className="text-xs sm:text-sm font-bold text-army-text mb-2 block uppercase tracking-wide">
+                      Select Climate Requirements:
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
                       {climates.map((climate) => (
                         <div key={climate.id} className="flex items-center space-x-2">
                           <Checkbox
@@ -611,7 +678,7 @@ function App() {
                           />
                           <label
                             htmlFor={`rec-${climate.id}`}
-                            className="text-sm font-semibold leading-none text-army-text cursor-pointer"
+                            className="text-xs sm:text-sm font-semibold leading-none text-army-text cursor-pointer"
                           >
                             {formatClimateType(climate.climate_type)}
                           </label>
@@ -624,7 +691,7 @@ function App() {
                 <Button 
                   onClick={getRecommendations} 
                   disabled={loading || selectedClimates.length === 0}
-                  className="military-button-primary font-bold"
+                  className="military-button-primary font-bold text-xs sm:text-sm w-full sm:w-auto"
                 >
                   {loading ? 'Generating...' : 'Get AI Recommendations'}
                 </Button>
@@ -634,47 +701,53 @@ function App() {
             {/* Recommendations Results */}
             {recommendations && (
               <Card className="military-card">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2 text-army-text font-military">
-                    <Award className="h-5 w-5 text-army-gold-dark" />
+                <CardHeader className="pb-3 sm:pb-4">
+                  <CardTitle className="flex flex-col sm:flex-row sm:items-center space-y-1 sm:space-y-0 sm:space-x-2 text-army-text font-military text-sm sm:text-base lg:text-lg">
+                    <Award className="h-4 w-4 sm:h-5 sm:w-5 text-army-gold-dark" />
                     <span>AI Recommendations • एआई सिफारिशें</span>
                   </CardTitle>
-                  <CardDescription className="text-army-text-secondary font-semibold">
+                  <CardDescription className="text-army-text-secondary font-semibold text-xs sm:text-sm">
                     Confidence Level: {Math.round(recommendations.confidence_level * 10)}%
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-6">
+                <CardContent className="space-y-4 sm:space-y-6">
                   <Alert className="recommendation-alert">
                     <Award className="h-4 w-4 text-army-gold-dark" />
-                    <AlertDescription className="text-army-text font-semibold">
+                    <AlertDescription className="text-army-text font-semibold text-xs sm:text-sm">
                       {recommendations.reasoning}
                     </AlertDescription>
                   </Alert>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
                     {recommendations.recommended_fabrics.map((fabric, index) => (
                       <Card key={index} className="recommendation-card">
-                        <CardHeader>
-                          <CardTitle className="text-lg text-army-text font-military">{fabric.fabric_name}</CardTitle>
+                        <CardHeader className="pb-2 sm:pb-3">
+                          <CardTitle className="text-base sm:text-lg text-army-text font-military">
+                            {fabric.fabric_name}
+                          </CardTitle>
                           <CardDescription>
-                            <Badge className="bg-army-gold/20 text-army-gold-dark border-army-gold font-bold">
+                            <Badge className="bg-army-gold/20 text-army-gold-dark border-army-gold font-bold text-xs">
                               Suitability: {Math.round(fabric.suitability_score)}%
                             </Badge>
                           </CardDescription>
                         </CardHeader>
-                        <CardContent className="space-y-3">
-                          <div className="grid grid-cols-2 gap-4">
-                            <div className="text-center p-3 bg-army-green/10 rounded-lg border border-army-green/30">
+                        <CardContent className="space-y-3 pt-0">
+                          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                            <div className="text-center p-2 sm:p-3 bg-army-green/10 rounded-lg border border-army-green/30">
                               <p className="text-xs text-army-text-secondary font-semibold uppercase">Cost Efficiency</p>
-                              <p className="text-lg font-bold text-army-green-dark font-military">{fabric.cost_efficiency}/10</p>
+                              <p className="text-base sm:text-lg font-bold text-army-green-dark font-military">
+                                {fabric.cost_efficiency}/10
+                              </p>
                             </div>
-                            <div className="text-center p-3 bg-indian-green/10 rounded-lg border border-indian-green/30">
+                            <div className="text-center p-2 sm:p-3 bg-indian-green/10 rounded-lg border border-indian-green/30">
                               <p className="text-xs text-army-text-secondary font-semibold uppercase">Multi-Climate</p>
-                              <p className="text-lg font-bold text-indian-green-dark font-military">{fabric.multi_climate_rating}/10</p>
+                              <p className="text-base sm:text-lg font-bold text-indian-green-dark font-military">
+                                {fabric.multi_climate_rating}/10
+                              </p>
                             </div>
                           </div>
                           <div className="pt-2 border-t border-army-border">
-                            <p className="text-sm text-army-text font-medium">{fabric.reasoning}</p>
+                            <p className="text-xs sm:text-sm text-army-text font-medium">{fabric.reasoning}</p>
                           </div>
                         </CardContent>
                       </Card>
@@ -686,34 +759,36 @@ function App() {
           </TabsContent>
 
           {/* Supply Chain Tab */}
-          <TabsContent value="supply-chain" className="space-y-6">
+          <TabsContent value="supply-chain" className="space-y-4 sm:space-y-6">
             <Card className="military-card">
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2 text-army-text font-military">
-                  <Factory className="h-5 w-5 text-army-green-dark" />
+              <CardHeader className="pb-3 sm:pb-4">
+                <CardTitle className="flex flex-col sm:flex-row sm:items-center space-y-1 sm:space-y-0 sm:space-x-2 text-army-text font-military text-sm sm:text-base lg:text-lg">
+                  <Factory className="h-4 w-4 sm:h-5 sm:w-5 text-army-green-dark" />
                   <span>Supply Chain Optimization • आपूर्ति श्रृंखला अनुकूलन</span>
                 </CardTitle>
-                <CardDescription className="text-army-text-secondary font-semibold">AI-powered demand forecasting and inventory optimization</CardDescription>
+                <CardDescription className="text-army-text-secondary font-semibold text-xs sm:text-sm">
+                  AI-powered demand forecasting and inventory optimization
+                </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
                   <Card className="supply-chain-card">
-                    <CardContent className="p-6">
-                      <div className="flex items-center space-x-3 mb-4">
-                        <div className="w-12 h-12 bg-army-green/20 rounded-lg flex items-center justify-center border border-army-green/30">
-                          <TrendingUp className="h-6 w-6 text-army-green-dark" />
+                    <CardContent className="p-4 sm:p-6">
+                      <div className="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-3 mb-4">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-army-green/20 rounded-lg flex items-center justify-center border border-army-green/30 self-center sm:self-auto">
+                          <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-army-green-dark" />
                         </div>
-                        <div>
-                          <h3 className="font-bold text-army-text font-military">Demand Forecasting</h3>
-                          <p className="text-sm text-army-text-secondary font-semibold">AI predicts fabric needs across all bases</p>
+                        <div className="text-center sm:text-left">
+                          <h3 className="font-bold text-army-text font-military text-sm sm:text-base">Demand Forecasting</h3>
+                          <p className="text-xs sm:text-sm text-army-text-secondary font-semibold">AI predicts fabric needs across all bases</p>
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <div className="flex justify-between text-sm">
+                        <div className="flex justify-between text-xs sm:text-sm">
                           <span className="font-semibold text-army-text-secondary">Next Quarter:</span>
                           <span className="font-bold text-army-text">15,000m²</span>
                         </div>
-                        <div className="flex justify-between text-sm">
+                        <div className="flex justify-between text-xs sm:text-sm">
                           <span className="font-semibold text-army-text-secondary">Accuracy:</span>
                           <span className="font-bold text-army-green-dark">94%</span>
                         </div>
@@ -722,22 +797,22 @@ function App() {
                   </Card>
 
                   <Card className="supply-chain-card">
-                    <CardContent className="p-6">
-                      <div className="flex items-center space-x-3 mb-4">
-                        <div className="w-12 h-12 bg-saffron/20 rounded-lg flex items-center justify-center border border-saffron/30">
-                          <Package className="h-6 w-6 text-saffron-dark" />
+                    <CardContent className="p-4 sm:p-6">
+                      <div className="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-3 mb-4">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-saffron/20 rounded-lg flex items-center justify-center border border-saffron/30 self-center sm:self-auto">
+                          <Package className="h-5 w-5 sm:h-6 sm:w-6 text-saffron-dark" />
                         </div>
-                        <div>
-                          <h3 className="font-bold text-army-text font-military">Inventory Optimization</h3>
-                          <p className="text-sm text-army-text-secondary font-semibold">Reduce complexity, improve distribution</p>
+                        <div className="text-center sm:text-left">
+                          <h3 className="font-bold text-army-text font-military text-sm sm:text-base">Inventory Optimization</h3>
+                          <p className="text-xs sm:text-sm text-army-text-secondary font-semibold">Reduce complexity, improve distribution</p>
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <div className="flex justify-between text-sm">
+                        <div className="flex justify-between text-xs sm:text-sm">
                           <span className="font-semibold text-army-text-secondary">Stock Reduction:</span>
                           <span className="font-bold text-army-green-dark">-32%</span>
                         </div>
-                        <div className="flex justify-between text-sm">
+                        <div className="flex justify-between text-xs sm:text-sm">
                           <span className="font-semibold text-army-text-secondary">Cost Savings:</span>
                           <span className="font-bold text-army-green-dark">₹2.4Cr</span>
                         </div>
@@ -746,22 +821,22 @@ function App() {
                   </Card>
 
                   <Card className="supply-chain-card">
-                    <CardContent className="p-6">
-                      <div className="flex items-center space-x-3 mb-4">
-                        <div className="w-12 h-12 bg-indian-green/20 rounded-lg flex items-center justify-center border border-indian-green/30">
-                          <Users className="h-6 w-6 text-indian-green-dark" />
+                    <CardContent className="p-4 sm:p-6">
+                      <div className="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-3 mb-4">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-indian-green/20 rounded-lg flex items-center justify-center border border-indian-green/30 self-center sm:self-auto">
+                          <Users className="h-5 w-5 sm:h-6 sm:w-6 text-indian-green-dark" />
                         </div>
-                        <div>
-                          <h3 className="font-bold text-army-text font-military">Supplier Network</h3>
-                          <p className="text-sm text-army-text-secondary font-semibold">Optimized supplier relationships</p>
+                        <div className="text-center sm:text-left">
+                          <h3 className="font-bold text-army-text font-military text-sm sm:text-base">Supplier Network</h3>
+                          <p className="text-xs sm:text-sm text-army-text-secondary font-semibold">Optimized supplier relationships</p>
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <div className="flex justify-between text-sm">
+                        <div className="flex justify-between text-xs sm:text-sm">
                           <span className="font-semibold text-army-text-secondary">Active Suppliers:</span>
                           <span className="font-bold text-army-text">12</span>
                         </div>
-                        <div className="flex justify-between text-sm">
+                        <div className="flex justify-between text-xs sm:text-sm">
                           <span className="font-semibold text-army-text-secondary">Avg Lead Time:</span>
                           <span className="font-bold text-army-text">18 days</span>
                         </div>
@@ -771,39 +846,41 @@ function App() {
                 </div>
 
                 {/* Supply Chain Insights */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mt-6">
                   <Card className="military-card">
-                    <CardHeader>
-                      <CardTitle className="text-lg text-army-text font-military">Regional Distribution • क्षेत्रीय वितरण</CardTitle>
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base sm:text-lg text-army-text font-military">
+                        Regional Distribution • क्षेत्रीय वितरण
+                      </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-4">
+                      <div className="space-y-3 sm:space-y-4">
                         <div className="flex justify-between items-center">
-                          <span className="text-sm font-semibold text-army-text">Northern Command</span>
+                          <span className="text-xs sm:text-sm font-semibold text-army-text">Northern Command</span>
                           <div className="flex items-center space-x-2">
-                            <Progress value={85} className="w-20 h-3 military-progress" />
-                            <span className="text-sm font-bold text-army-text">85%</span>
+                            <Progress value={85} className="w-16 sm:w-20 h-2 sm:h-3 military-progress" />
+                            <span className="text-xs sm:text-sm font-bold text-army-text min-w-[30px]">85%</span>
                           </div>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-sm font-semibold text-army-text">Western Command</span>
+                          <span className="text-xs sm:text-sm font-semibold text-army-text">Western Command</span>
                           <div className="flex items-center space-x-2">
-                            <Progress value={72} className="w-20 h-3 military-progress" />
-                            <span className="text-sm font-bold text-army-text">72%</span>
+                            <Progress value={72} className="w-16 sm:w-20 h-2 sm:h-3 military-progress" />
+                            <span className="text-xs sm:text-sm font-bold text-army-text min-w-[30px]">72%</span>
                           </div>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-sm font-semibold text-army-text">Eastern Command</span>
+                          <span className="text-xs sm:text-sm font-semibold text-army-text">Eastern Command</span>
                           <div className="flex items-center space-x-2">
-                            <Progress value={68} className="w-20 h-3 military-progress" />
-                            <span className="text-sm font-bold text-army-text">68%</span>
+                            <Progress value={68} className="w-16 sm:w-20 h-2 sm:h-3 military-progress" />
+                            <span className="text-xs sm:text-sm font-bold text-army-text min-w-[30px]">68%</span>
                           </div>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-sm font-semibold text-army-text">Southern Command</span>
+                          <span className="text-xs sm:text-sm font-semibold text-army-text">Southern Command</span>
                           <div className="flex items-center space-x-2">
-                            <Progress value={91} className="w-20 h-3 military-progress" />
-                            <span className="text-sm font-bold text-army-text">91%</span>
+                            <Progress value={91} className="w-16 sm:w-20 h-2 sm:h-3 military-progress" />
+                            <span className="text-xs sm:text-sm font-bold text-army-text min-w-[30px]">91%</span>
                           </div>
                         </div>
                       </div>
@@ -811,26 +888,28 @@ function App() {
                   </Card>
 
                   <Card className="military-card">
-                    <CardHeader>
-                      <CardTitle className="text-lg text-army-text font-military">Cost Analysis • लागत विश्लेषण</CardTitle>
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base sm:text-lg text-army-text font-military">
+                        Cost Analysis • लागत विश्लेषण
+                      </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-4">
+                      <div className="space-y-3 sm:space-y-4">
                         <div className="flex justify-between">
-                          <span className="text-sm text-army-text-secondary font-semibold">Material Cost:</span>
-                          <span className="font-bold text-army-text">₹18.50/m²</span>
+                          <span className="text-xs sm:text-sm text-army-text-secondary font-semibold">Material Cost:</span>
+                          <span className="font-bold text-army-text text-xs sm:text-sm">₹18.50/m²</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-sm text-army-text-secondary font-semibold">Transport Cost:</span>
-                          <span className="font-bold text-army-text">₹2.30/m²</span>
+                          <span className="text-xs sm:text-sm text-army-text-secondary font-semibold">Transport Cost:</span>
+                          <span className="font-bold text-army-text text-xs sm:text-sm">₹2.30/m²</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-sm text-army-text-secondary font-semibold">Processing Cost:</span>
-                          <span className="font-bold text-army-text">₹3.20/m²</span>
+                          <span className="text-xs sm:text-sm text-army-text-secondary font-semibold">Processing Cost:</span>
+                          <span className="font-bold text-army-text text-xs sm:text-sm">₹3.20/m²</span>
                         </div>
                         <div className="flex justify-between border-t pt-2 border-army-border">
-                          <span className="text-sm font-bold text-army-text uppercase">Total Cost:</span>
-                          <span className="font-bold text-xl text-army-text font-military">₹24.00/m²</span>
+                          <span className="text-xs sm:text-sm font-bold text-army-text uppercase">Total Cost:</span>
+                          <span className="font-bold text-lg sm:text-xl text-army-text font-military">₹24.00/m²</span>
                         </div>
                       </div>
                     </CardContent>
